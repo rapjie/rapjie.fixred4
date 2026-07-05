@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rápjie (δ)</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eaf3ff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.title{
+    text-align:center;
+    color:#2196f3;
+    margin-bottom:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2196f3;
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:.7;
+}
+
+.status{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        rápjie (δ)
+    </div>
+
+    <input
+        type="text"
+        id="phone"
+        placeholder="628123456789"
+    >
+
+    <button id="sendBtn" onclick="sendAppeal()">
+        REPORT
+    </button>
+
+    <div class="status" id="status"></div>
+
+</div>
+
+<script>
+
+emailjs.init({
+    publicKey: "23Dzu3NVkXa_OPwYg"
+});
+
+function sendAppeal(){
+
+    let phone = document.getElementById("phone").value.trim();
+    const status = document.getElementById("status");
+    const btn = document.getElementById("sendBtn");
+
+    if(!phone){
+        alert("Masukkan nomor telepon.");
+        return;
+    }
+
+    if(!phone.startsWith("+")){
+        phone = "+" + phone;
+    }
+
+    btn.disabled = true;
+    status.innerHTML = "Mengirim banding...";
+
+    emailjs.send(
+        "service_v21xjy9",
+        "template_gbg957y",
+        {
+            phone: phone
+        }
+    )
+    .then(function(){
+
+        status.innerHTML = "✅ Banding berhasil dikirim";
+        document.getElementById("phone").value = "";
+
+        btn.disabled = false;
+
+    })
+    .catch(function(error){
+
+        console.error(error);
+
+        status.innerHTML = "❌ Gagal mengirim";
+
+        btn.disabled = false;
+
+    });
+}
+
+</script>
+
+</body>
+</html>
